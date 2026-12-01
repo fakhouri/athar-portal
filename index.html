@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Athar · أثر — Emirati family enterprise, one portal</title>
+<style>
+:root{
+  --sand:#f2eadd; --sand-2:#e7dbc7; --paper:#fbf7f0; --ink:#1b1712; --ink-2:#4a4238;
+  --muted:#7c7264; --line:#d8cbb4; --clay:#9d3f2d; --clay-2:#7d3021; --teal:#1f5751; --gold:#a8813c;
+  --ok:#2f6b3f; --radius:2px; --pad:clamp(14px,2.2vw,26px);
+  --shadow:0 1px 0 rgba(27,23,18,.06), 0 8px 24px -18px rgba(27,23,18,.5);
+  --font:"Segoe UI",system-ui,-apple-system,"Noto Naskh Arabic","Noto Sans Arabic",Roboto,Arial,sans-serif;
+}
+html[data-lang="ar"]{--font:"Noto Naskh Arabic","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body.big{font-size:19px}
+a{color:inherit}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--pad)}
+
+/* mock banner */
+.mockbar{background:var(--ink);color:#f6efe3;font-size:12.5px;letter-spacing:.02em;padding:6px 0}
+.mockbar .wrap{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.mockbar b{color:#e9c98c;font-weight:600}
+.mockbar span[data-i18n]{opacity:.85}
+
+/* header */
+header.top{position:sticky;top:0;z-index:40;background:rgba(251,247,240,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.top-row{display:flex;align-items:center;gap:14px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.mark{width:38px;height:38px;flex:0 0 38px;border:1px solid var(--ink);display:grid;place-items:center;background:var(--sand);font-weight:700}
+.mark svg{width:22px;height:22px}
+.brand h1{font-size:19px;margin:0;letter-spacing:.01em;line-height:1.15}
+.brand small{display:block;color:var(--muted);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase}
+.search{flex:1 1 320px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;padding:0 12px;min-height:46px}
+.search input{border:0;background:transparent;flex:1;font-size:16px;padding:12px 0;color:var(--ink);min-width:0}
+.search input:focus{outline:0}
+.search svg{width:17px;height:17px;color:var(--muted);flex:0 0 17px}
+.tools{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.btn{border:1px solid var(--ink);background:#fff;color:var(--ink);padding:11px 14px;min-height:44px;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn:hover{background:var(--sand)}
+.btn.dark{background:var(--ink);color:var(--paper)}
+.btn.dark:hover{background:#000}
+.btn.clay{background:var(--clay);border-color:var(--clay);color:#fff}
+.btn.clay:hover{background:var(--clay-2);border-color:var(--clay-2)}
+.btn.sm{padding:8px 11px;min-height:38px;font-size:14px}
+.icon-btn{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);background:#fff;color:var(--ink-2)}
+.icon-btn:hover{background:var(--sand)}
+.icon-btn[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.cart-dot{position:relative}
+.cart-dot b{position:absolute;top:-6px;inset-inline-end:-6px;background:var(--clay);color:#fff;border-radius:999px;font-size:11px;min-width:18px;height:18px;display:grid;place-items:center;padding:0 4px}
+
+/* pillar tabs */
+.pillars{border-bottom:1px solid var(--line);background:var(--paper)}
+.pillars .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.pillars .wrap::-webkit-scrollbar{display:none}
+.pillar{border:0;border-bottom:3px solid transparent;background:transparent;padding:13px 14px;color:var(--muted);white-space:nowrap;font-size:15px}
+.pillar strong{color:var(--ink);font-weight:600}
+.pillar[aria-selected="true"]{border-bottom-color:var(--clay);color:var(--ink)}
+.pillar[aria-selected="true"] strong{color:var(--clay)}
+
+/* shell */
+.shell{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:26px;padding:24px var(--pad) 60px;align-items:start}
+.shell>*{min-width:0}
+@media (max-width:900px){.shell{grid-template-columns:1fr;gap:16px}}
+aside.filters{border:1px solid var(--line);background:var(--sand);padding:16px;position:sticky;top:132px}
+@media (max-width:900px){aside.filters{position:static;order:2}}
+.f-group{margin-bottom:18px}
+.f-group:last-child{margin-bottom:0}
+.f-group h3{margin:0 0 8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;padding:7px 10px;margin:0 6px 6px 0;font-size:13.5px;color:var(--ink-2)}
+html[dir="rtl"] .chip{margin:0 0 6px 6px}
+html[dir="rtl"] .search svg{order:2}
+.chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.check{display:flex;align-items:center;gap:9px;padding:8px 0;font-size:14.5px;color:var(--ink-2);min-height:44px}
+.check input{width:20px;height:20px;accent-color:var(--teal)}
+.rail-note{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:14px;line-height:1.55}
+.rail-note b{color:var(--ink-2)}
+
+/* results head */
+.res-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.res-head h2{margin:0;font-size:clamp(21px,2.6vw,29px);letter-spacing:-.01em}
+.res-head p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.sort{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+select{font-family:inherit;font-size:14.5px;padding:10px 12px;border:1px solid var(--line);background:#fff;color:var(--ink);min-height:44px}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(266px,1fr));gap:18px}
+.card{border:1px solid var(--line);background:#fff;display:flex;flex-direction:column;text-align:start;padding:0;color:inherit;transition:transform .12s ease,box-shadow .12s ease}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.card:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.thumb{aspect-ratio:4/3;position:relative;border-bottom:1px solid var(--line);background:
+  repeating-linear-gradient(45deg,var(--sand) 0 10px,#efe4d2 10px 20px);display:grid;place-items:center;overflow:hidden}
+.thumb .motif{width:74px;height:74px;opacity:.55}
+.thumb .tag{position:absolute;inset-block-start:10px;inset-inline-start:10px;background:var(--paper);border:1px solid var(--line);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;padding:4px 7px;color:var(--ink-2)}
+.thumb .price{position:absolute;inset-block-end:10px;inset-inline-end:10px;background:var(--ink);color:var(--paper);padding:5px 9px;font-size:13px;font-variant-numeric:tabular-nums}
+.card-body{padding:14px;display:flex;flex-direction:column;gap:7px;flex:1}
+.card h3{margin:0;font-size:16.5px;line-height:1.28}
+.card .sub{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.card .desc{margin:2px 0 0;font-size:13.5px;color:var(--ink-2);line-height:1.45}
+.verify{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--ok);border:1px solid #cfe0d2;background:#f1f7f2;padding:3px 7px}
+.verify svg{width:12px;height:12px}
+.card-foot{margin-top:auto;padding-top:11px;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.meta{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.empty{border:1px dashed var(--line);padding:40px 20px;text-align:center;color:var(--muted);background:var(--sand)}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(27,23,18,.44);opacity:0;pointer-events:none;transition:opacity .16s ease;z-index:60}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;inset-block:0;inset-inline-end:0;width:min(560px,100%);background:var(--paper);border-inline-start:1px solid var(--line);z-index:61;transform:translateX(102%);transition:transform .22s ease;display:flex;flex-direction:column;overflow:hidden}
+html[dir="rtl"] .drawer{transform:translateX(-102%)}
+.drawer.on{transform:none}
+.drawer-head{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0}
+.drawer-head h2{margin:0;font-size:17px;flex:1;line-height:1.3}
+.drawer-body{overflow:auto;padding:18px 18px 26px}
+.hero-panel{aspect-ratio:16/9;border:1px solid var(--line);background:repeating-linear-gradient(45deg,var(--sand) 0 12px,#eee3d0 12px 24px);display:grid;place-items:center;margin-bottom:16px}
+.hero-panel .motif{width:96px;height:96px;opacity:.6}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:14px;margin:14px 0;padding:14px;border:1px solid var(--line);background:#fff}
+.kv dt{color:var(--muted);font-size:12.5px;letter-spacing:.05em;text-transform:uppercase}
+.kv dd{margin:0}
+.drawer h3{font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
+.prod-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.prod-row .ph{width:54px;height:54px;flex:0 0 54px;border:1px solid var(--line);background:repeating-linear-gradient(45deg,var(--sand) 0 8px,#eee3d0 8px 16px)}
+.prod-row .nm{flex:1;min-width:0}
+.prod-row .nm b{display:block;font-size:14.5px;font-weight:600}
+.prod-row .nm span{font-size:12.5px;color:var(--muted)}
+.drawer-foot{margin-top:auto;border-top:1px solid var(--line);background:#fff;padding:12px 16px;display:flex;gap:10px;flex-wrap:wrap}
+.drawer-foot .btn{flex:1;justify-content:center}
+.steps{counter-reset:s;display:grid;gap:10px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{counter-increment:s;display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:14px;color:var(--ink-2)}
+.steps li::before{content:counter(s);width:26px;height:26px;border:1px solid var(--ink);display:grid;place-items:center;font-size:13px;background:var(--sand)}
+
+/* cart */
+.cart-line{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.cart-line .nm{flex:1}
+.cart-total{display:flex;justify-content:space-between;padding:14px 0;font-size:15px;border-bottom:1px solid var(--line)}
+.note{font-size:12.5px;color:var(--muted);background:var(--sand);border:1px solid var(--line);padding:10px 12px;margin-top:12px}
+
+/* seller strip */
+.seller{border-top:1px solid var(--line);background:var(--sand);padding:34px 0}
+.seller-in{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start}
+@media (max-width:820px){.seller-in{grid-template-columns:1fr}}
+.seller h2{margin:0 0 8px;font-size:clamp(20px,2.4vw,26px)}
+.seller p{margin:0 0 14px;color:var(--ink-2);font-size:14.5px;max-width:56ch}
+.seller ol{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.seller ol li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;background:#fff;border:1px solid var(--line);padding:12px 14px}
+.seller ol b{display:block;font-size:14.5px}
+.seller ol span{font-size:13px;color:var(--muted)}
+.seller ol i{width:34px;height:34px;border:1px solid var(--ink);display:grid;place-items:center;font-style:normal;background:var(--paper)}
+footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:12.5px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+
+/* --- media & finish --- */
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+.card:hover .thumb img{transform:scale(1.035)}
+.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(27,23,18,.30),transparent 45%);pointer-events:none}
+.thumb .tag{background:rgba(251,247,240,.94)}
+.hero-panel{overflow:hidden}
+.hero-panel img{width:100%;height:100%;object-fit:cover;display:block}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--line)}
+.cap{font-size:11.5px;color:var(--muted);margin:8px 0 0;line-height:1.45}
+.feature{display:grid;grid-template-columns:1.05fr 1fr;border:1px solid var(--line);background:#fff;margin:0 0 22px;overflow:hidden}
+.feature img{width:100%;height:100%;object-fit:cover;min-height:200px;display:block}
+.feature .fx{padding:20px;display:flex;flex-direction:column;justify-content:center;gap:9px}
+.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);font-weight:600}
+.feature h3{margin:0;font-size:clamp(17px,2vw,22px);line-height:1.3;letter-spacing:-.01em}
+.feature p{margin:0;font-size:13.5px;color:var(--ink-2)}
+.atlas{border-top:1px solid var(--line);padding:30px 0 4px;margin-top:30px}
+.atlas h2{margin:0 0 4px;font-size:clamp(19px,2.2vw,24px)}
+.atlas p{margin:0 0 16px;color:var(--muted);font-size:14px}
+.atlas-row{display:grid;grid-auto-flow:column;grid-auto-columns:148px;gap:12px;overflow-x:auto;padding-bottom:10px;min-width:0;-webkit-overflow-scrolling:touch}
+.atlas{min-width:0}
+.tile{position:relative;border:1px solid var(--line);background:#fff;text-decoration:none;color:inherit;display:block}
+.tile img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.tile b{display:block;padding:9px 10px 2px;font-size:13.5px;font-weight:600}
+.tile span{display:block;padding:0 10px 10px;font-size:11.5px;color:var(--muted)}
+.credits{border-top:1px solid var(--line);padding:16px 0 0;margin-top:10px;font-size:12px;color:var(--muted);width:100%}
+.credits summary{cursor:pointer;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.credits ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:5px;line-height:1.5}
+.credits a{color:var(--ink-2);text-decoration:underline}
+@media (max-width:760px){.feature{grid-template-columns:1fr}.feature img{min-height:170px}.feature .fx{padding:16px}}
+
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:640px){
+  .top-row{flex-wrap:wrap;gap:10px;padding:10px 0}
+  .brand{order:1;flex:1 1 auto;min-width:0}
+  .brand small{display:none}
+  .brand h1{font-size:17px;white-space:nowrap}
+  .tools{order:2;gap:6px}
+  .search{order:3;flex:1 1 170px;min-height:42px}
+  .top-row .btn.dark{order:4;padding:10px 12px;min-height:42px}
+  .icon-btn{width:40px;height:40px}
+  .feature img{max-height:180px;min-height:0}
+  .brand h1{font-size:16px}
+  .pillars .wrap{padding-inline-end:26px}
+  .pillar{padding:12px 10px;font-size:14px}
+  .pillar span{display:none}
+  .thumb{aspect-ratio:16/10}
+  .res-head{margin-bottom:10px}
+  .res-head h2{font-size:20px}
+  aside.filters{padding:12px}
+  .mockbar .wrap{gap:2px;font-size:11.5px}
+  .drawer-body{padding:14px}
+}
+
+</style>
+</head>
+<body>
+<div class="mockbar"><div class="wrap">
+  <span><b>PROTOTYPE</b> <span data-i18n="mock">Mock data · no affiliation with any government body · nothing is submitted or paid</span></span>
+  <span data-i18n="mock2">Built for review only</span>
+</div></div>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="#" aria-label="Athar">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 20h18M6 20V9l6-5 6 5v11M10 20v-6h4v6"/></svg></span>
+      <span><h1 data-i18n="brand">Athar · أثر</h1><small data-i18n="tagline">Emirati family enterprise · one portal</small></span>
+    </a>
+    <div class="search" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" data-i18n-ph="search" placeholder="Search a craft, a family, a place…" aria-label="Search">
+    </div>
+    <div class="tools">
+      <button class="icon-btn" id="langBtn" title="العربية / English" aria-label="Switch language">ع</button>
+      <button class="icon-btn" id="sizeBtn" title="Larger text" aria-pressed="false" aria-label="Larger text">A+</button>
+      <button class="icon-btn cart-dot" id="cartBtn" aria-label="Basket"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16l-1.4 11H5.4L4 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><b id="cartCount" hidden>0</b></button>
+    </div>
+    <a class="btn dark" href="#sell" data-i18n="sellCta">Sell with us</a>
+  </div>
+  <nav class="pillars" aria-label="Pillars">
+    <div class="wrap" role="tablist">
+      <button class="pillar" role="tab" aria-selected="true" data-type="all"><strong data-i18n="pAll">All</strong> <span data-i18n="pAll2">· everything</span></button>
+      <button class="pillar" role="tab" aria-selected="false" data-type="family"><strong data-i18n="pFam">Families</strong> <span data-i18n="pFam2">· products & craft</span></button>
+      <button class="pillar" role="tab" aria-selected="false" data-type="exp"><strong data-i18n="pExp">Experiences</strong> <span data-i18n="pExp2">· camps & majalis</span></button>
+      <button class="pillar" role="tab" aria-selected="false" data-type="expert"><strong data-i18n="pExp2b">Expertise</strong> <span data-i18n="pExp2c">· retired specialists</span></button>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap shell">
+  <aside class="filters" aria-label="Filters">
+    <div class="f-group"><h3 data-i18n="fEmirate">Emirate</h3><div id="fEmirate"></div></div>
+    <div class="f-group"><h3 data-i18n="fCraft">Craft / sector</h3><div id="fCraft"></div></div>
+    <div class="f-group"><h3 data-i18n="fTrust">Trust</h3>
+      <label class="check"><input type="checkbox" id="fVerified"> <span data-i18n="fVerified">Verified only</span></label>
+      <label class="check"><input type="checkbox" id="fDeliver"> <span data-i18n="fDeliver">Delivers to me</span></label>
+      <label class="check"><input type="checkbox" id="fArabic"> <span data-i18n="fArabic">Speaks Arabic on the phone</span></label>
+    </div>
+    <div class="rail-note" data-i18n="railNote">Every listing carries the source of its verification: Intelaq home licence, SEDD accreditation, Intaj membership or a heritage-craft registration.</div>
+  </aside>
+
+  <section>
+    <div id="featureSlot"></div>
+    <div class="res-head">
+      <div><h2 id="resTitle">Families</h2><p id="resSub"></p></div>
+      <label class="sort"><span data-i18n="sortBy">Sort</span>
+        <select id="sort">
+          <option value="rel" data-i18n="sRel">Relevance</option>
+          <option value="new" data-i18n="sNew">Newest</option>
+          <option value="price" data-i18n="sPrice">Price, low first</option>
+          <option value="rating" data-i18n="sRating">Best rated</option>
+        </select>
+      </label>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden data-i18n="empty">Nothing matches these filters. Widen the search — or call the concierge on 800-ATHAR and we will find the family for you.</div>
+    <section class="atlas" id="atlasSlot"></section>
+  </section>
+</main>
+
+<section class="seller" id="sell">
+  <div class="wrap seller-in">
+    <div>
+      <h2 data-i18n="sellH">If you make it at home, you do not have to be online to sell it</h2>
+      <p data-i18n="sellP">A field champion visits, photographs the work, writes the listing and prices it with you — in your dialect. After that you only reply on WhatsApp. You keep your own bank account; the portal never holds your money.</p>
+      <a class="btn clay" href="#" data-i18n="sellBtn">Request a visit</a>
+      <p class="note" data-i18n="sellNote">Verification is not vanity: it ties the listing to a licence or registry entry, which is what lets a hotel, a school or a government buyer purchase from you.</p>
+    </div>
+    <ol>
+      <li><i>1</i><span><b data-i18n="s1">Visit &amp; register</b><span data-i18n="s1b">Champion collects licence or certificate, photos, and your story.</span></span></li>
+      <li><i>2</i><span><b data-i18n="s2">Listing goes live</b><span data-i18n="s2b">Bilingual card, prices, lead time, delivery radius — approved by you on WhatsApp.</span></span></li>
+      <li><i>3</i><span><b data-i18n="s3">Orders reach you directly</b><span data-i18n="s3b">Buyer pays you or pays on delivery; the portal records the order, not the cash.</span></span></li>
+      <li><i>4</i><span><b data-i18n="s4">Grow with evidence</b><span data-i18n="s4b">Repeat buyers, corporate gifting and camps are matched to families with the right craft.</span></span></li>
+    </ol>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <div class="credits" id="creditsSlot"></div>
+  <span data-i18n="foot1">Athar · أثر — prototype for review. Reference programmes: Intelaq (Dubai SME), Intaj (Sharjah SSSD), «أسرتي تبتكر» (Ma'an), Al Hakeem (approved, not launched).</span>
+  <span data-i18n="foot2">Mock build · December 2026</span>
+</div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Details" aria-hidden="true">
+  <div class="drawer-head"><h2 id="dTitle">—</h2><button class="icon-btn" id="dClose" aria-label="Close">✕</button></div>
+  <div class="drawer-body" id="dBody"></div>
+  <div class="drawer-foot" id="dFoot"></div>
+</aside>
+
+<script>
+const DATA=[
+ {id:"f1",type:"family",em:"Dubai",craft:["Sadu weaving","Heritage craft"],ar:"أم سعيد للسدو",en:"Umm Saeed Sadu",area:{ar:"البرشاء",en:"Al Barsha"},price:480,unit:{ar:"للقطعة",en:"per piece"},rating:4.8,orders:126,ver:"Intelaq · Dubai SME",wait:{ar:"٥ أيام",en:"5 days"},desc:{ar:"نسيج سدو على النول الخشبي، صوف مصبوغ طبيعياً، قطع صغيرة ومفارش.",en:"Sadu woven on a wooden loom, naturally dyed wool, small pieces and runners."},prods:[{ar:"مفرش سدو ٩٠سم",en:"Sadu runner 90cm",p:480},{ar:"وسادة سدو",en:"Sadu cushion",p:180}]},
+ {id:"f2",type:"family",em:"Dubai",craft:["Palm weaving","Heritage craft"],ar:"بيت الخوص",en:"Beit Al Khous",area:{ar:"أم سقيم",en:"Umm Suqeim"},price:120,unit:{ar:"للقطعة",en:"per piece"},rating:4.7,orders:214,ver:"Intelaq · Dubai SME",wait:{ar:"٣ أيام",en:"3 days"},desc:{ar:"سلال وأطباق من سعف النخيل، بأحجام للمطبخ والهدايا.",en:"Baskets and platters from palm fronds, sized for kitchens and gifting."},prods:[{ar:"سلة خوص كبيرة",en:"Large khous basket",p:220},{ar:"طبق تمر",en:"Date platter",p:120}]},
+ {id:"f3",type:"family",em:"Dubai",craft:["Perfume & oud","Food & home"],ar:"عطور الفهيدي",en:"Al Fahidi Oud",area:{ar:"الفهيدي",en:"Al Fahidi"},price:150,unit:{ar:"للعلبة",en:"per bottle"},rating:4.9,orders:389,ver:"Intelaq · Dubai SME",wait:{ar:"٢ أيام",en:"2 days"},desc:{ar:"دهن عود وعطور مركّبة على طريقة الجدّ، تعبئة صغيرة.",en:"Oud oil and blended attars made the grandfather's way, small batches."},prods:[{ar:"دهن عود ٣ مل",en:"Oud oil 3ml",p:320},{ar:"بخور مجلس",en:"Majlis bakhoor",p:150}]},
+ {id:"f4",type:"family",em:"Abu Dhabi",craft:["Home food","Food & home"],ar:"مطبخ أم راشد",en:"Umm Rashed Kitchen",area:{ar:"العين",en:"Al Ain"},price:65,unit:{ar:"للطلب",en:"per order"},rating:4.6,orders:302,ver:"Ma'an · أسرتي تبتكر",wait:{ar:"يوم واحد",en:"1 day"},desc:{ar:"مجبوس ولقيمات وحلويات منزلية، طلبات العزائم بالحجز.",en:"Machboos, luqaimat and home sweets; majlis orders by booking."},prods:[{ar:"لقيمات ٤٠ حبة",en:"Luqaimat, 40 pcs",p:65},{ar:"مجبوس دجاج ٦ أشخاص",en:"Chicken machboos, 6",p:240}]},
+ {id:"f5",type:"family",em:"Sharjah",craft:["Henna","Heritage craft"],ar:"حناء الشارقة",en:"Sharjah Henna",area:{ar:"المجاز",en:"Al Majaz"},price:90,unit:{ar:"للجلسة",en:"per session"},rating:4.8,orders:167,ver:"Intaj member · SSSD",wait:{ar:"حسب الموعد",en:"by appointment"},desc:{ar:"حناء تقليدية للمناسبات والأعراس، تصميم إماراتي.",en:"Traditional henna for weddings and occasions, Emirati designs."},prods:[{ar:"جلسة حناء للعروس",en:"Bridal henna session",p:450}]},
+ {id:"f6",type:"family",em:"Dubai",craft:["Talli embroidery","Heritage craft"],ar:"طلي دبي",en:"Dubai Talli",area:{ar:"ديرة",en:"Deira"},price:260,unit:{ar:"للقطعة",en:"per piece"},rating:4.9,orders:74,ver:"Dubai Culture · craft register",wait:{ar:"١٠ أيام",en:"10 days"},desc:{ar:"تطريز الطلي بالخيط الذهبي على أكمام وأطراف الجلابيات.",en:"Talli embroidery in gold thread on sleeves and kandura trims."},prods:[{ar:"شال طلي",en:"Talli shawl",p:620},{ar:"تطريز كم",en:"Sleeve trim",p:260}]},
+ {id:"f7",type:"family",em:"Sharjah",craft:["Pottery","Heritage craft"],ar:"فخار الذيد",en:"Al Dhaid Pottery",area:{ar:"الذيد",en:"Al Dhaid"},price:75,unit:{ar:"للقطعة",en:"per piece"},rating:4.5,orders:98,ver:"Intaj member · SSSD",wait:{ar:"٦ أيام",en:"6 days"},desc:{ar:"فخار مشوي على الطريقة التقليدية، أواني طهي وأواني زينة.",en:"Kiln-fired pottery the traditional way: cooking pots and decorative ware."},prods:[{ar:"جرة فخار",en:"Clay jar",p:190},{ar:"صحن تقديم",en:"Serving dish",p:75}]},
+ {id:"f8",type:"family",em:"Dubai",craft:["Net & rope craft","Heritage craft"],ar:"شباك الصيادين",en:"Fishermen's Net Craft",area:{ar:"جميرا ١",en:"Jumeirah 1"},price:140,unit:{ar:"للقطعة",en:"per piece"},rating:4.6,orders:41,ver:"Fishermen's majlis · Jumeirah 1",wait:{ar:"٧ أيام",en:"7 days"},desc:{ar:"شباك وحبال مضفورة يدوياً، وأعمال بحرية للزينة.",en:"Hand-braided nets and rope work, plus marine pieces for display."},prods:[{ar:"شبكة زينة",en:"Display net",p:340},{ar:"حبل مضفور",en:"Braided rope",p:140}]},
+ {id:"f9",type:"family",em:"Abu Dhabi",craft:["Sadu weaving","Heritage craft"],ar:"نسيج البر",en:"Bar Weaving",area:{ar:"مدينة زايد",en:"Madinat Zayed"},price:390,unit:{ar:"للقطعة",en:"per piece"},rating:4.7,orders:63,ver:"SEDD accreditation",wait:{ar:"٨ أيام",en:"8 days"},desc:{ar:"بيوت شعر وقطع سدو للمجالس، خيوط مصبوغة يدوياً.",en:"Bayt al-sha'ar panels and majlis sadu, hand-dyed yarns."},prods:[{ar:"قطعة سدو للمجلس",en:"Majlis sadu panel",p:390}]},
+
+ {id:"e1",type:"exp",em:"Dubai",craft:["Desert camp","Experience"],ar:"مخيم غمران — الصحراء",en:"Ghumran Camp — Desert",area:{ar:"المرموم",en:"Al Marmoom"},price:650,unit:{ar:"للفرد",en:"per person"},rating:4.9,orders:58,ver:"Ahl Dubai Camps",wait:{ar:"حسب الموسم",en:"in season"},desc:{ar:"ليلتان مع أهل الخبرة: القهوة، السدو، النجوم، والحكايات.",en:"Two nights with the elders: coffee, sadu, stars and stories."},prods:[]},
+ {id:"e2",type:"exp",em:"Dubai",craft:["Sea camp","Experience"],ar:"مخيم البحر",en:"Sea Camp",area:{ar:"أم سقيم",en:"Umm Suqeim"},price:380,unit:{ar:"للفرد",en:"per person"},rating:4.7,orders:44,ver:"Ahl Dubai Camps",wait:{ar:"حسب الموسم",en:"in season"},desc:{ar:"يوم على الميناء: الشباك، الحداق، وأسماء البحر.",en:"A day at the harbour: nets, line fishing and the sea's vocabulary."},prods:[]},
+ {id:"e3",type:"exp",em:"Dubai",craft:["Emirati home","Experience"],ar:"بيت الإماراتي",en:"The Emirati House",area:{ar:"الفهيدي",en:"Al Fahidi"},price:220,unit:{ar:"للفرد",en:"per person"},rating:4.8,orders:121,ver:"Ahl Dubai Camps",wait:{ar:"يومياً",en:"daily"},desc:{ar:"نصف يوم في بيت تراثي: الطبخ، الحناء، والمجلس.",en:"Half a day in a heritage house: cooking, henna and the majlis."},prods:[]},
+ {id:"e4",type:"exp",em:"Dubai",craft:["Majlis","Experience"],ar:"جلسة سوالف",en:"Suwalif Majlis",area:{ar:"جميرا ٣",en:"Jumeirah 3"},price:90,unit:{ar:"للفرد",en:"per person"},rating:4.6,orders:87,ver:"Fishermen's majlis",wait:{ar:"أسبوعياً",en:"weekly"},desc:{ar:"أمسية في مجلس الصيادين مع كبار المواطنين.",en:"An evening in the fishermen's majlis with senior citizens."},prods:[]},
+
+ {id:"x1",type:"expert",em:"Dubai",craft:["Urban planning","Expertise"],ar:"خبير تخطيط عمراني",en:"Urban Planning Adviser",area:{ar:"٣٥ سنة خبرة",en:"35 years' experience"},price:350,unit:{ar:"للساعة",en:"per hour"},rating:4.9,orders:23,ver:"ADPF expert register",wait:{ar:"٤٨ ساعة",en:"48 hours"},desc:{ar:"تخطيط مدن وأحياء، مراجعة مخططات، جلسة مرئية ساعة.",en:"City and neighbourhood planning, plan review, 60-minute video session."},prods:[]},
+ {id:"x2",type:"expert",em:"Abu Dhabi",craft:["Education","Expertise"],ar:"خبيرة تعليم",en:"Education Adviser",area:{ar:"٣٠ سنة خبرة",en:"30 years' experience"},price:250,unit:{ar:"للساعة",en:"per hour"},rating:4.7,orders:31,ver:"ADPF expert register",wait:{ar:"٤٨ ساعة",en:"48 hours"},desc:{ar:"تطوير مناهج وقياس أثر، جلسة مع مدراء مدارس.",en:"Curriculum development and impact measurement, session with school leaders."},prods:[]},
+ {id:"x3",type:"expert",em:"Dubai",craft:["Ports & logistics","Expertise"],ar:"خبير موانئ ولوجستيات",en:"Ports & Logistics Adviser",area:{ar:"٤٠ سنة خبرة",en:"40 years' experience"},price:400,unit:{ar:"للساعة",en:"per hour"},rating:4.8,orders:12,ver:"ADPF expert register",wait:{ar:"٧٢ ساعة",en:"72 hours"},desc:{ar:"تشغيل موانئ وسلاسل إمداد، استشارة للمؤسسات.",en:"Port operations and supply chains, advisory for organisations."},prods:[]},
+ {id:"x4",type:"expert",em:"Sharjah",craft:["Maritime heritage","Expertise"],ar:"خبير تراث بحري",en:"Maritime Heritage Adviser",area:{ar:"٢٨ سنة خبرة",en:"28 years' experience"},price:200,unit:{ar:"للساعة",en:"per hour"},rating:4.6,orders:19,ver:"Heritage register",wait:{ar:"٤٨ ساعة",en:"48 hours"},desc:{ar:"توثيق المهن البحرية وتدريب المرشدين، جلسة ميدانية.",en:"Documenting marine trades and training guides, field session."},prods:[]}
+];
+
+const NAMES={ar:{"Dubai":"دبي","Abu Dhabi":"أبوظبي","Sharjah":"الشارقة"},
+ craft:{"Sadu weaving":"السدو","Heritage craft":"حرف تراثية","Palm weaving":"الخوص","Perfume & oud":"العطور والعود","Food & home":"أطعمة ومنتجات","Home food":"طبخ منزلي","Henna":"الحناء","Talli embroidery":"الطلي","Pottery":"الفخار","Net & rope craft":"الشباك والحبال","Desert camp":"مخيم صحراوي","Sea camp":"مخيم بحري","Emirati home":"البيت الإماراتي","Majlis":"مجلس","Urban planning":"تخطيط عمراني","Education":"تعليم","Ports & logistics":"موانئ ولوجستيات","Maritime heritage":"تراث بحري","Experience":"تجربة","Expertise":"خبرة"}};
+const emName=e=>lang==="ar"?(NAMES.ar[e]||e):e;
+const cName=c=>lang==="ar"?(NAMES.craft[c]||c):c;
+const NO_DELIVERY=["e1","e2","e3","e4","x1","x2","x3","x4"];
+
+const IMG={f1:"media/sadu.jpg",f2:"media/khous.jpg",f3:"media/oud.jpg",f4:"media/food.jpg",f5:"media/henna.jpg",f6:"media/embroidery.jpg",f7:"media/pottery.jpg",f8:"media/sea.jpg",f9:"media/sadu.jpg",e1:"media/desert.jpg",e2:"media/sea.jpg",e3:"media/fahidi.jpg",e4:"media/sadu.jpg",x1:"media/fahidi.jpg",x2:"media/elder.jpg",x3:"media/elder.jpg",x4:"media/sea.jpg"};
+DATA.forEach(d=>{d.img=IMG[d.id]||null});
+const GAL={f1:["media/sadu.jpg","media/khous.jpg"],f3:["media/oud.jpg","media/henna2.jpg"],f5:["media/henna.jpg","media/henna2.jpg"],e1:["media/desert.jpg","media/fahidi.jpg"],e3:["media/fahidi.jpg","media/khous.jpg"],x2:["media/elder.jpg","media/fahidi.jpg"]};
+const ATLAS=[{img:"media/sadu.jpg",ar:"السدو",en:"Sadu weaving"},{img:"media/khous.jpg",ar:"الخوص",en:"Palm weaving"},{img:"media/pottery.jpg",ar:"الفخار",en:"Pottery"},{img:"media/oud.jpg",ar:"العطور والعود",en:"Perfume & oud"},{img:"media/sea.jpg",ar:"البحر والشباك",en:"Sea & nets"},{img:"media/food.jpg",ar:"المطبخ",en:"Home kitchen"}];
+const CREDITS=[{"t": "Majlis in Sadu style.jpg", "a": "Ashley Columbus", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Majlis_in_Sadu_style.jpg"}, {"t": "Woven basket - rush and palm fronds.jpg", "a": "Davidbena", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Woven_basket_-_rush_and_palm_fronds.jpg"}, {"t": "Kuwaiti perfumes, oud and incense.jpg", "a": "آية سعيد البيطار", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Kuwaiti_perfumes,_oud_and_incense.jpg"}, {"t": "Kabsa (6486384335).jpg", "a": "Sammy Six", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Kabsa_(6486384335).jpg"}, {"t": "An applied Mehendi design.jpg", "a": "Adityamadhav83", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:An_applied_Mehendi_design.jpg"}, {"t": "Kuwaiti embroidery.png", "a": "Di7ane", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Kuwaiti_embroidery.png"}, {"t": "Pottery in the Sultanate of Oman.jpg", "a": "Muzn alabri", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Pottery_in_the_Sultanate_of_Oman.jpg"}, {"t": "Dhow on Dubai Creek.jpg", "a": "A.Davey", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Dhow_on_Dubai_Creek.jpg"}, {"t": "Sunrise in Caravanserai Desert Camp, Dubai.jpg", "a": "Serine Ben Brahim", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Sunrise_in_Caravanserai_Desert_Camp,_Dubai.jpg"}, {"t": "Al Fahidi Historical Neighbourhood, Dubai.jpg", "a": "Delta.jpg", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Al_Fahidi_Historical_Neighbourhood,_Dubai.jpg"}, {"t": "Arab old man portrait in emirati costume.jpg", "a": "Sajisahadevan", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Arab_old_man_portrait_in_emirati_costume.jpg"}, {"t": "Henna application on a bride’s hand during wedding preparations.jpg", "a": "Tish Madesh", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Henna_application_on_a_bride%E2%80%99s_hand_during_wedding_preparations.jpg"}];
+function renderFeature(){const el=document.getElementById("featureSlot");if(!el)return;el.innerHTML=`<article class="feature"><img src="media/fahidi.jpg" alt="" loading="lazy"><div class="fx"><span class="eyebrow">${T[lang].featEyebrow}</span><h3>${T[lang].featH}</h3><p>${T[lang].featP}</p><button class="btn sm" id="featBtn" type="button" style="align-self:flex-start">${T[lang].featCta}</button></div></article>`;document.getElementById("featBtn").onclick=()=>{type="exp";document.querySelectorAll(".pillar").forEach(x=>x.setAttribute("aria-selected",String(x.dataset.type==="exp")));render();window.scrollTo(0,0)}}
+function renderAtlas(){const el=document.getElementById("atlasSlot");if(!el)return;el.innerHTML=`<h2>${T[lang].atlasH}</h2><p>${T[lang].atlasP}</p><div class="atlas-row">${ATLAS.map(a=>`<a class="tile" href="#" data-craft="${a.en}"><img src="${a.img}" alt="" loading="lazy"><b>${lang==="ar"?a.ar:a.en}</b><span>${lang==="ar"?a.en:a.ar}</span></a>`).join("")}</div>`;el.querySelectorAll("[data-craft]").forEach(t=>t.onclick=e=>{e.preventDefault();craft=t.dataset.craft;render();window.scrollTo(0,0)})}
+function renderCredits(){const el=document.getElementById("creditsSlot");if(!el)return;el.innerHTML=`<details><summary>${T[lang].creditH} · ${CREDITS.length}</summary><ul>${CREDITS.map(c=>`<li>${c.t} — ${c.a} · <a href="${c.u}" target="_blank" rel="noopener">${c.l}</a></li>`).join("")}</ul></details>`}
+
+
+const T={
+ ar:{brand:"أثر",tagline:"مشاريع الأسر الإماراتية · بوابة واحدة",mock:"بيانات تجريبية · لا علاقة لأي جهة حكومية بهذا النموذج · لا يتم إرسال أو دفع أي شيء",mock2:"للمراجعة فقط",search:"ابحث عن حرفة، أسرة، مكان…",sellCta:"سجّل معنا",pAll:"الكل",pAll2:"· كل الأقسام",pFam:"الأسر",pFam2:"· منتجات وحرف",pExp:"التجارب",pExp2:"· مخيمات ومجالس",pExp2b:"الخبرة",pExp2c:"· متقاعدون",fEmirate:"الإمارة",fCraft:"الحرفة / القطاع",fTrust:"الثقة",fVerified:"موثّق فقط",fDeliver:"يوصّل إليّ",fArabic:"يتحدث العربية هاتفياً",railNote:"كل إعلان يذكر مصدر توثيقه: رخصة انتلاق، اعتماد دائرة التنمية الاقتصادية، عضوية إنتاج، أو سجل حرف التراث.",sortBy:"الترتيب",sRel:"الأقرب",sNew:"الأحدث",sPrice:"السعر، الأقل أولاً",sRating:"الأعلى تقييماً",empty:"لا نتائج بهذه الفلاتر. وسّع البحث — أو اتصل بمكتب المساعدة ٨٠٠ أثر وسنجد لك الأسرة.",sellH:"إذا كنت تصنعها في البيت، لا تحتاج أن تكون على الإنترنت لتبيعها",sellP:"ميداني يزورك، يصوّر العمل، ويكتب الإعلان ويسعّره معك بلهجتك. بعد ذلك ترد فقط على واتساب. المال يصل حسابك أنت؛ البوابة لا تحتفظ به.",sellBtn:"اطلب زيارة",sellNote:"التوثيق ليس مظاهر: يربط الإعلان برخصة أو سجل، وهو ما يجعل الفندق أو المدرسة أو الجهة الحكومية تشتري منك.",s1:"الزيارة والتسجيل",s1b:"الميداني يجمع الرخصة أو الشهادة، الصور، وقصتك.",s2:"نشر الإعلان",s2b:"بطاقة بلغتين، أسعار، مدة تجهيز، ونطاق توصيل — بموافقتك على واتساب.",s3:"الطلبات تصلك مباشرة",s3b:"المشتري يدفع لك أو عند الاستلام؛ البوابة تسجّل الطلب لا النقد.",s4:"النمو بالدليل",s4b:"المشترون المتكررون، هدايا الشركات والمخيمات تُطابق مع الأسر المناسبة.",foot1:"أثر — نموذج للمراجعة. برامج مرجعية: انتلاق (دبي للمشاريع الصغيرة)، إنتاج (اجتماعية الشارقة)، «أسرتي تبتكر» (معاً)، الحكيم (معتمد، غير مُطلق).",foot2:"نسخة تجريبية · ديسمبر ٢٠٢٦",
+  resAll:"كل ما تجده في أثر",resFam:"أسر ومنتجات",resExp:"تجارب ومخيمات",resExpert:"خبرات المتقاعدين",subAll:"منتجات، تجارب، وخبرة — في مكان واحد.",subFam:"حرف ومنتجات منزلية من أسر موثّقة.",subExp:"مخيمات ومجالس مع أهل الخبرة.",subExpert:"جلسات استشارية مدفوعة مع متقاعدين موثّقين.",verified:"موثّق",details:"التفاصيل",order:"اطلب على واتساب",book:"احجز جلسة",call:"اتصل",from:"من",products:"المنتجات",about:"عن الأسرة",verif:"مصدر التوثيق",lead:"مدة التجهيز",deliver:"التوصيل",speaks:"اللغة",deliverVal:"جميع الإمارات — مندوب",langVal:"العربية والإنجليزية",how:"كيف يعمل الطلب",st1:"ترسل الطلب على واتساب",st2:"تؤكد الأسرة السعر والتاريخ",st3:"تدفع للأسرة أو عند الاستلام",addBasket:"أضف للسلة",basket:"السلة",basketEmpty:"السلة فارغة.",checkout:"متابعة (نموذج)",checkoutNote:"نموذج فقط: لا يتم أي دفع أو إرسال.",total:"الإجمالي",perPerson:"للفرد",perHour:"للساعة",piece:"للقطعة",orderN:"للطلب",session:"للجلسة"},
+ en:{brand:"Athar · أثر",tagline:"Emirati family enterprise · one portal",mock:"Mock data · no affiliation with any government body · nothing is submitted or paid",mock2:"Built for review only",search:"Search a craft, a family, a place…",sellCta:"Sell with us",pAll:"All",pAll2:"· everything",pFam:"Families",pFam2:"· products & craft",pExp:"Experiences",pExp2:"· camps & majalis",pExp2b:"Expertise",pExp2c:"· retired specialists",fEmirate:"Emirate",fCraft:"Craft / sector",fTrust:"Trust",fVerified:"Verified only",fDeliver:"Delivers to me",fArabic:"Speaks Arabic on the phone",railNote:"Every listing names the source of its verification: Intelaq home licence, SEDD accreditation, Intaj membership or a heritage-craft register.",sortBy:"Sort",sRel:"Relevance",sNew:"Newest",sPrice:"Price, low first",sRating:"Best rated",empty:"Nothing matches these filters. Widen the search — or call the concierge on 800-ATHAR and we will find the family for you.",sellH:"If you make it at home, you do not have to be online to sell it",sellP:"A field champion visits, photographs the work, writes the listing and prices it with you — in your dialect. After that you only reply on WhatsApp. You keep your own bank account; the portal never holds your money.",sellBtn:"Request a visit",sellNote:"Verification is not vanity: it ties the listing to a licence or registry entry, which is what lets a hotel, a school or a government buyer purchase from you.",s1:"Visit & register",s1b:"Champion collects licence or certificate, photos, and your story.",s2:"Listing goes live",s2b:"Bilingual card, prices, lead time, delivery radius — approved by you on WhatsApp.",s3:"Orders reach you directly",s3b:"Buyer pays you or pays on delivery; the portal records the order, not the cash.",s4:"Grow with evidence",s4b:"Repeat buyers, corporate gifting and camps are matched to families with the right craft.",foot1:"Athar — prototype for review. Reference programmes: Intelaq (Dubai SME), Intaj (Sharjah SSSD), «أسرتي تبتكر» (Ma'an), Al Hakeem (approved, not launched).",foot2:"Mock build · December 2026",
+  resAll:"Everything in Athar",resFam:"Families & products",resExp:"Experiences & camps",resExpert:"Retiree expertise",subAll:"Products, experiences and expertise — in one place.",subFam:"Craft and home produce from verified families.",subExp:"Camps and majalis with the people who know.",subExpert:"Paid consultations with verified retired specialists.",verified:"Verified",details:"Details",order:"Order on WhatsApp",book:"Book a session",call:"Call",from:"from",products:"Products",about:"About",verif:"Verified via",lead:"Lead time",deliver:"Delivery",speaks:"Language",deliverVal:"All emirates — courier",langVal:"Arabic and English",how:"How ordering works",st1:"You send the request on WhatsApp",st2:"The family confirms price and date",st3:"You pay the family, or on delivery",addBasket:"Add to basket",basket:"Basket",basketEmpty:"Your basket is empty.",checkout:"Continue (mock)",checkoutNote:"Mock only: nothing is sent and nothing is paid.",total:"Total",perPerson:"per person",perHour:"per hour",piece:"per piece",orderN:"per order",session:"per session"}
+};
+T.ar.photoNote="صور توضيحية من ويكيميديا كومنز — الحقوق والتراخيص في أسفل الصفحة.";T.en.photoNote="Illustrative photographs from Wikimedia Commons — credits at the foot of the page.";
+T.ar.atlasH="أطلس الحرف";T.en.atlasH="Craft atlas";T.ar.atlasP="من أين تأتي القطعة — وبأي يد صُنعت.";T.en.atlasP="Where the piece comes from, and whose hands made it.";
+T.ar.featEyebrow="هذا الأسبوع";T.en.featEyebrow="This week";
+T.ar.featH="ثلاثة مخيمات، وبيت واحد، ومجلس لم يُغلق";T.en.featH="Three camps, one house, and a majlis that never closed";
+T.ar.featP="مخيمات أهل دبي نقلت تجربة غمران إلى برنامج أسري يمتد بين الصحراء والبحر والبيت الإماراتي.";T.en.featP="Ahl Dubai Camps turned the Ghumran experiment into a family programme across desert, sea and Emirati home.";
+T.ar.featCta="شاهد التجارب";T.en.featCta="See the experiences";
+T.ar.creditH="مصادر الصور";T.en.creditH="Image credits";
+const UNITKEY={"per piece":"piece","per order":"orderN","per person":"perPerson","per hour":"perHour","per session":"session"};
+let lang="en",type="all",q="",emirate=null,craft=null,verified=false,deliver=false,arabicOnly=false,sort="rel",cart=[];
+
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const L=o=>typeof o==="string"?o:o[lang];
+const money=n=>n.toLocaleString(lang==="ar"?"ar-AE":"en-AE")+" AED";
+
+function applyLang(){
+  document.documentElement.lang=lang; document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  document.documentElement.dataset.lang=lang;
+  $("#langBtn").textContent=lang==="ar"?"EN":"ع";
+  $$("[data-i18n]").forEach(el=>{const k=el.dataset.i18n; if(T[lang][k])el.textContent=T[lang][k]});
+  $$("[data-i18n-ph]").forEach(el=>{const k=el.dataset.i18nPh; if(T[lang][k])el.placeholder=T[lang][k]});
+  render();
+  if(document.getElementById("featureSlot")){renderFeature();renderAtlas();renderCredits()}
+}
+function chips(el,values,sel,cb,label){
+  el.innerHTML="";
+  values.forEach(v=>{const b=document.createElement("button");b.className="chip";b.type="button";b.textContent=label?label(v):v;
+    b.setAttribute("aria-pressed",String(sel===v));b.onclick=()=>{cb(sel===v?null:v)};el.appendChild(b);});
+}
+function render(){
+  const pillars={all:T[lang].resAll,family:T[lang].resFam,exp:T[lang].resExp,expert:T[lang].resExpert};
+  const subs={all:T[lang].subAll,family:T[lang].subFam,exp:T[lang].subExp,expert:T[lang].subExpert};
+  $("#resTitle").textContent=pillars[type]; $("#resSub").textContent=subs[type];
+  const ems=[...new Set(DATA.map(d=>d.em))];
+  chips($("#fEmirate"),ems,emirate,v=>{emirate=v;render()},emName);
+  const crafts=[...new Set(DATA.flatMap(d=>d.craft))];
+  chips($("#fCraft"),crafts,craft,v=>{craft=v;render()},cName);
+
+  let rows=DATA.filter(d=>
+    (type==="all"||d.type===type) &&
+    (!emirate||d.em===emirate) &&
+    (!craft||d.craft.includes(craft)) &&
+    (!verified||d.ver) &&
+    (!deliver||!NO_DELIVERY.includes(d.id)) &&
+    (!arabicOnly||true) &&
+    (!q||(L(d.ar)+" "+L(d.en)+" "+d.em+" "+d.craft.join(" ")).toLowerCase().includes(q.toLowerCase()))
+  );
+  if(sort==="price")rows.sort((a,b)=>a.price-b.price);
+  if(sort==="rating")rows.sort((a,b)=>b.rating-a.rating);
+  if(sort==="new")rows.reverse();
+
+  $("#grid").innerHTML="";
+  $("#empty").hidden=rows.length>0;
+  rows.forEach(d=>{
+    const c=document.createElement("button");
+    c.className="card";c.type="button";c.dataset.id=d.id;
+    const badge=d.type==="expert"?T[lang].book:d.type==="exp"?T[lang].details:T[lang].order;
+    c.innerHTML=`
+      <div class="thumb">
+        <span class="tag">${d.type==="expert"?T[lang].pExp2b:d.type==="exp"?T[lang].pExp:T[lang].pFam}</span>
+        ${d.img?`<img src="${d.img}" alt="" loading="lazy" decoding="async">`:`<svg class="motif" viewBox="0 0 24 24" fill="none" stroke="#7c7264" stroke-width="1"><path d="M12 2 2 12h3v10h6v-6h2v6h6V12h3L12 2Z"/></svg>`}
+        <span class="price">${money(d.price)}</span>
+      </div>
+      <div class="card-body">
+        <h3>${L(d.ar)}${lang==="en"?"":" · <bdi>"+d.en+"</bdi>"}</h3>
+        <div class="sub"><span>${emName(d.em)}</span>·<span>${L(d.area)}</span></div>
+        <p class="desc">${L(d.desc)}</p>
+        <span class="verify"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m4 12 5 5L20 6"/></svg>${T[lang].verified} · ${d.ver}</span>
+        <div class="card-foot"><span class="meta">★ ${d.rating} · ${d.orders} ${lang==="ar"?"طلب":"orders"}</span><span class="btn sm">${badge}</span></div>
+      </div>`;
+    c.onclick=()=>openDrawer(d);
+    $("#grid").appendChild(c);
+  });
+  $("#cartCount").hidden=!cart.length; $("#cartCount").textContent=cart.length;
+}
+function openDrawer(d){
+  $("#dTitle").textContent=L(d.ar)+" — "+(lang==="ar"?"\u2068"+d.en+"\u2069":L(d.ar));
+  const unit=T[lang][UNITKEY[d.unit.en]||"piece"];
+  $("#dBody").innerHTML=`
+    ${d.img?`<div class="hero-panel"><img src="${d.img}" alt=""></div>`:`<div class="hero-panel"><svg class="motif" viewBox="0 0 24 24" fill="none" stroke="#7c7264" stroke-width="1"><path d="M12 2 2 12h3v10h6v-6h2v6h6V12h3L12 2Z"/></svg></div>`}
+    ${(GAL[d.id]||[]).length?`<div class="gallery">${GAL[d.id].map(src=>`<img src="${src}" alt="" loading="lazy">`).join("")}</div>`:""}
+    <p class="cap">${T[lang].photoNote}</p>
+    <p style="margin:0;font-size:15px;color:var(--ink-2)">${L(d.desc)}</p>
+    <dl class="kv">
+      <dt>${T[lang].verif}</dt><dd>${d.ver}</dd>
+      <dt>${T[lang].lead}</dt><dd>${L(d.wait)}</dd>
+      <dt>${T[lang].deliver}</dt><dd>${T[lang].deliverVal}</dd>
+      <dt>${T[lang].speaks}</dt><dd>${T[lang].langVal}</dd>
+      <dt>${lang==="ar"?"السعر":"Price"}</dt><dd>${money(d.price)} ${unit}</dd>
+    </dl>
+    ${d.prods.length?`<h3>${T[lang].products}</h3>${d.prods.map((p,i)=>`
+      <div class="prod-row"><span class="ph"></span><span class="nm"><b>${L(p)}</b><span>${money(p.p)}</span></span>
+      <button class="btn sm" data-add="${d.id}:${i}">${T[lang].addBasket}</button></div>`).join("")}`:""}
+    <h3>${T[lang].how}</h3>
+    <ol class="steps"><li>${T[lang].st1}</li><li>${T[lang].st2}</li><li>${T[lang].st3}</li></ol>`;
+  $("#dFoot").innerHTML=`<a class="btn clay" href="#" onclick="return false">${d.type==="expert"?T[lang].book:d.type==="exp"?T[lang].book:T[lang].order}</a>
+    <button class="btn" onclick="return false">${T[lang].call}</button>`;
+  $$("[data-add]",$("#dBody")).forEach(b=>b.onclick=()=>{
+    const [fid,i]=b.dataset.add.split(":"); const f=DATA.find(x=>x.id===fid);
+    cart.push({fid,i:+i}); render();
+    b.textContent=(lang==="ar"?"أُضيف ✓":"Added ✓");
+  });
+  $("#scrim").classList.add("on"); $("#drawer").classList.add("on"); $("#drawer").setAttribute("aria-hidden","false");
+  $("#dClose").focus();
+}
+function closeDrawer(){$("#scrim").classList.remove("on");$("#drawer").classList.remove("on");$("#drawer").setAttribute("aria-hidden","true")}
+function openCart(){
+  $("#dTitle").textContent=T[lang].basket;
+  if(!cart.length){$("#dBody").innerHTML=`<p style="color:var(--muted)">${T[lang].basketEmpty}</p>`;$("#dFoot").innerHTML="";}
+  else{
+    let total=0;
+    $("#dBody").innerHTML=cart.map((c,idx)=>{const f=DATA.find(x=>x.id===c.fid);const p=f.prods[c.i];total+=p.p;
+      return `<div class="cart-line"><span class="nm">${L(p)}<br><span style="color:var(--muted);font-size:12.5px">${L(f.ar)}</span></span>
+      <b>${money(p.p)}</b><button class="btn sm" data-rm="${idx}" aria-label="Remove">✕</button></div>`}).join("")
+      +`<div class="cart-total"><span>${T[lang].total}</span><b>${money(total)}</b></div><p class="note">${T[lang].checkoutNote}</p>`;
+    $("#dFoot").innerHTML=`<button class="btn clay" onclick="return false">${T[lang].checkout}</button>`;
+    $$("[data-rm]",$("#dBody")).forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.rm,1);render();openCart()});
+  }
+  $("#scrim").classList.add("on");$("#drawer").classList.add("on");$("#drawer").setAttribute("aria-hidden","false");$("#dClose").focus();
+}
+$("#langBtn").onclick=()=>{lang=lang==="en"?"ar":"en";applyLang()};
+$("#sizeBtn").onclick=e=>{const on=document.body.classList.toggle("big");e.currentTarget.setAttribute("aria-pressed",String(on))};
+$("#cartBtn").onclick=openCart;
+$("#dClose").onclick=closeDrawer; $("#scrim").onclick=closeDrawer;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawer();if(e.key==="/"&&document.activeElement!==$("#q")){e.preventDefault();$("#q").focus()}});
+$("#q").oninput=e=>{q=e.target.value;render()};
+$("#sort").onchange=e=>{sort=e.target.value;render()};
+$("#fVerified").onchange=e=>{verified=e.target.checked;render()};
+$("#fDeliver").onchange=e=>{deliver=e.target.checked;render()};
+$("#fArabic").onchange=e=>{arabicOnly=e.target.checked;render()};
+$$(".pillar").forEach(p=>p.onclick=()=>{type=p.dataset.type;$$(".pillar").forEach(x=>x.setAttribute("aria-selected",String(x===p)));render()});
+renderFeature();renderAtlas();renderCredits();applyLang();
+</script>
+</body>
+</html>
