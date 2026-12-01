@@ -251,7 +251,6 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
     <div class="f-group"><h3 data-i18n="fTrust">Trust</h3>
       <label class="check"><input type="checkbox" id="fVerified"> <span data-i18n="fVerified">Verified only</span></label>
       <label class="check"><input type="checkbox" id="fDeliver"> <span data-i18n="fDeliver">Delivers to me</span></label>
-      <label class="check"><input type="checkbox" id="fArabic"> <span data-i18n="fArabic">Speaks Arabic on the phone</span></label>
     </div>
     <div class="rail-note" data-i18n="railNote">Every listing carries the source of its verification: Intelaq home licence, SEDD accreditation, Intaj membership or a heritage-craft registration.</div>
   </aside>
@@ -350,6 +349,7 @@ const T={
  en:{brand:"Athar · أثر",tagline:"Emirati family enterprise · one portal",mock:"Mock data · no affiliation with any government body · nothing is submitted or paid",mock2:"Built for review only",search:"Search a craft, a family, a place…",sellCta:"Sell with us",pAll:"All",pAll2:"· everything",pFam:"Families",pFam2:"· products & craft",pExp:"Experiences",pExp2:"· camps & majalis",pExp2b:"Expertise",pExp2c:"· retired specialists",fEmirate:"Emirate",fCraft:"Craft / sector",fTrust:"Trust",fVerified:"Verified only",fDeliver:"Delivers to me",fArabic:"Speaks Arabic on the phone",railNote:"Every listing names the source of its verification: Intelaq home licence, SEDD accreditation, Intaj membership or a heritage-craft register.",sortBy:"Sort",sRel:"Relevance",sNew:"Newest",sPrice:"Price, low first",sRating:"Best rated",empty:"Nothing matches these filters. Widen the search — or call the concierge on 800-ATHAR and we will find the family for you.",sellH:"If you make it at home, you do not have to be online to sell it",sellP:"A field champion visits, photographs the work, writes the listing and prices it with you — in your dialect. After that you only reply on WhatsApp. You keep your own bank account; the portal never holds your money.",sellBtn:"Request a visit",sellNote:"Verification is not vanity: it ties the listing to a licence or registry entry, which is what lets a hotel, a school or a government buyer purchase from you.",s1:"Visit & register",s1b:"Champion collects licence or certificate, photos, and your story.",s2:"Listing goes live",s2b:"Bilingual card, prices, lead time, delivery radius — approved by you on WhatsApp.",s3:"Orders reach you directly",s3b:"Buyer pays you or pays on delivery; the portal records the order, not the cash.",s4:"Grow with evidence",s4b:"Repeat buyers, corporate gifting and camps are matched to families with the right craft.",foot1:"Athar — prototype for review. Reference programmes: Intelaq (Dubai SME), Intaj (Sharjah SSSD), «أسرتي تبتكر» (Ma'an), Al Hakeem (approved, not launched).",foot2:"Mock build · December 2026",
   resAll:"Everything in Athar",resFam:"Families & products",resExp:"Experiences & camps",resExpert:"Retiree expertise",subAll:"Products, experiences and expertise — in one place.",subFam:"Craft and home produce from verified families.",subExp:"Camps and majalis with the people who know.",subExpert:"Paid consultations with verified retired specialists.",verified:"Verified",details:"Details",order:"Order on WhatsApp",book:"Book a session",call:"Call",from:"from",products:"Products",about:"About",verif:"Verified via",lead:"Lead time",deliver:"Delivery",speaks:"Language",deliverVal:"All emirates — courier",langVal:"Arabic and English",how:"How ordering works",st1:"You send the request on WhatsApp",st2:"The family confirms price and date",st3:"You pay the family, or on delivery",addBasket:"Add to basket",basket:"Basket",basketEmpty:"Your basket is empty.",checkout:"Continue (mock)",checkoutNote:"Mock only: nothing is sent and nothing is paid.",total:"Total",perPerson:"per person",perHour:"per hour",piece:"per piece",orderN:"per order",session:"per session"}
 };
+T.ar.mockSent="نموذج فقط — لم يُرسل شيء";T.en.mockSent="Mock only — nothing was sent";
 T.ar.photoNote="صور توضيحية من ويكيميديا كومنز — الحقوق والتراخيص في أسفل الصفحة.";T.en.photoNote="Illustrative photographs from Wikimedia Commons — credits at the foot of the page.";
 T.ar.atlasH="أطلس الحرف";T.en.atlasH="Craft atlas";T.ar.atlasP="من أين تأتي القطعة — وبأي يد صُنعت.";T.en.atlasP="Where the piece comes from, and whose hands made it.";
 T.ar.featEyebrow="هذا الأسبوع";T.en.featEyebrow="This week";
@@ -358,7 +358,9 @@ T.ar.featP="مخيمات أهل دبي نقلت تجربة غمران إلى ب�
 T.ar.featCta="شاهد التجارب";T.en.featCta="See the experiences";
 T.ar.creditH="مصادر الصور";T.en.creditH="Image credits";
 const UNITKEY={"per piece":"piece","per order":"orderN","per person":"perPerson","per hour":"perHour","per session":"session"};
-let lang="en",type="all",q="",emirate=null,craft=null,verified=false,deliver=false,arabicOnly=false,sort="rel",cart=[];
+let lang="en",type="all",q="",emirate=null,craft=null,verified=false,deliver=false,sort="rel",cart=[];
+try{cart=JSON.parse(localStorage.getItem("athar.cart")||"[]")||[]}catch(e){cart=[]}
+const saveCart=()=>{try{localStorage.setItem("athar.cart",JSON.stringify(cart))}catch(e){}};
 
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const L=o=>typeof o==="string"?o:o[lang];
@@ -378,6 +380,7 @@ function chips(el,values,sel,cb,label){
   values.forEach(v=>{const b=document.createElement("button");b.className="chip";b.type="button";b.textContent=label?label(v):v;
     b.setAttribute("aria-pressed",String(sel===v));b.onclick=()=>{cb(sel===v?null:v)};el.appendChild(b);});
 }
+const hay=d=>[d.ar,d.en,d.em,d.area.ar,d.area.en,d.craft.join(" "),d.desc.ar,d.desc.en,...d.prods.flatMap(p=>[p.ar,p.en])].join(" ").toLowerCase();
 function render(){
   const pillars={all:T[lang].resAll,family:T[lang].resFam,exp:T[lang].resExp,expert:T[lang].resExpert};
   const subs={all:T[lang].subAll,family:T[lang].subFam,exp:T[lang].subExp,expert:T[lang].subExpert};
@@ -393,10 +396,9 @@ function render(){
     (!craft||d.craft.includes(craft)) &&
     (!verified||d.ver) &&
     (!deliver||!NO_DELIVERY.includes(d.id)) &&
-    (!arabicOnly||true) &&
-    (!q||(L(d.ar)+" "+L(d.en)+" "+d.em+" "+d.craft.join(" ")).toLowerCase().includes(q.toLowerCase()))
+    (!q||hay(d).includes(q.trim().toLowerCase()))
   );
-  if(sort==="price")rows.sort((a,b)=>a.price-b.price);
+  if(sort==="price"){const O={family:0,exp:1,expert:2};rows.sort((a,b)=>(O[a.type]-O[b.type])||(a.price-b.price))}
   if(sort==="rating")rows.sort((a,b)=>b.rating-a.rating);
   if(sort==="new")rows.reverse();
 
@@ -444,11 +446,13 @@ function openDrawer(d){
       <button class="btn sm" data-add="${d.id}:${i}">${T[lang].addBasket}</button></div>`).join("")}`:""}
     <h3>${T[lang].how}</h3>
     <ol class="steps"><li>${T[lang].st1}</li><li>${T[lang].st2}</li><li>${T[lang].st3}</li></ol>`;
-  $("#dFoot").innerHTML=`<a class="btn clay" href="#" onclick="return false">${d.type==="expert"?T[lang].book:d.type==="exp"?T[lang].book:T[lang].order}</a>
-    <button class="btn" onclick="return false">${T[lang].call}</button>`;
+  $("#dFoot").innerHTML=`<button class="btn clay" id="dPrimary" type="button">${d.type==="expert"?T[lang].book:d.type==="exp"?T[lang].book:T[lang].order}</button>
+    <button class="btn" id="dCall" type="button">${T[lang].call}</button>`;
+  const respond=btn=>{const t=btn.textContent;btn.textContent="✓ "+T[lang].mockSent;btn.disabled=true;setTimeout(()=>{btn.textContent=t;btn.disabled=false},2200)};
+  $("#dPrimary").onclick=e=>respond(e.currentTarget); $("#dCall").onclick=e=>respond(e.currentTarget);
   $$("[data-add]",$("#dBody")).forEach(b=>b.onclick=()=>{
     const [fid,i]=b.dataset.add.split(":"); const f=DATA.find(x=>x.id===fid);
-    cart.push({fid,i:+i}); render();
+    cart.push({fid,i:+i}); saveCart(); render();
     b.textContent=(lang==="ar"?"أُضيف ✓":"Added ✓");
   });
   $("#scrim").classList.add("on"); $("#drawer").classList.add("on"); $("#drawer").setAttribute("aria-hidden","false");
@@ -465,7 +469,7 @@ function openCart(){
       <b>${money(p.p)}</b><button class="btn sm" data-rm="${idx}" aria-label="Remove">✕</button></div>`}).join("")
       +`<div class="cart-total"><span>${T[lang].total}</span><b>${money(total)}</b></div><p class="note">${T[lang].checkoutNote}</p>`;
     $("#dFoot").innerHTML=`<button class="btn clay" onclick="return false">${T[lang].checkout}</button>`;
-    $$("[data-rm]",$("#dBody")).forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.rm,1);render();openCart()});
+    $$("[data-rm]",$("#dBody")).forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.rm,1);saveCart();render();openCart()});
   }
   $("#scrim").classList.add("on");$("#drawer").classList.add("on");$("#drawer").setAttribute("aria-hidden","false");$("#dClose").focus();
 }
@@ -478,7 +482,6 @@ $("#q").oninput=e=>{q=e.target.value;render()};
 $("#sort").onchange=e=>{sort=e.target.value;render()};
 $("#fVerified").onchange=e=>{verified=e.target.checked;render()};
 $("#fDeliver").onchange=e=>{deliver=e.target.checked;render()};
-$("#fArabic").onchange=e=>{arabicOnly=e.target.checked;render()};
 $$(".pillar").forEach(p=>p.onclick=()=>{type=p.dataset.type;$$(".pillar").forEach(x=>x.setAttribute("aria-selected",String(x===p)));render()});
 renderFeature();renderAtlas();renderCredits();applyLang();
 </script>
